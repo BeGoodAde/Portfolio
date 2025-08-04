@@ -1,236 +1,170 @@
 # CV & Project Portfolio
 
-> A modern, full-stack web application showcasing professional experience, skills, and projects with an interactive user interface.
+> A modern, full-stack web application showcasing professional experience, skills, and projects with integrated CV management and GitHub repository showcase.
 
 ## 🌟 Live Demo
 
-**Frontend**: [http://localhost:5175](http://localhost:5175)  
-**Backend API**: [http://localhost:5002](http://localhost:5002)
+**Frontend**: [http://localhost:5175](http://localhost:5175) (when running locally)
+**Backend API**: [http://localhost:5002](http://localhost:5002) (when running locally)
 
-## 📋 Overview
+## 🎯 Overview
 
-This is a comprehensive CV and Project Portfolio web application built with modern technologies. It features a responsive design, professional UI/UX, and full-stack functionality including CV management, project showcase, and contact form integration.
+This is a comprehensive portfolio website built with modern web technologies, featuring:
 
-## 🛠️ Technology Stack
+- **Professional Portfolio Display** - Showcasing skills, experience, and projects
+- **Interactive CV Management** - Upload, view, and download CV files
+- **GitHub Integration** - Automatic project fetching from GitHub repositories
+- **Contact Form** - Professional contact system with backend integration
+- **Responsive Design** - Works seamlessly on desktop, tablet, and mobile devices
+- **Modern UI/UX** - Built with Material-UI for a polished, professional look
+
+## 🚀 Technologies Used
 
 ### Frontend
-- **React 19** with functional components and hooks
-- **Material-UI v7** for consistent, professional styling
-- **React Router v7** for seamless navigation
-- **Framer Motion** for smooth animations
-- **Vite** for fast development and building
-- **Axios** for API communication
+- **React.js** (v19.1.0) - Modern UI library with hooks and functional components
+- **Material-UI** (v7.2.0) - Professional React component library
+- **React Router** (v7.7.1) - Client-side routing and navigation
+- **Framer Motion** - Smooth animations and transitions
+- **Axios** - HTTP client for API communication
+- **Vite** - Fast build tool and development server
 
 ### Backend
-- **Node.js** with Express.js framework
-- **SQLite** database for data persistence
-- **Knex.js** for database migrations and queries
-- **CORS** enabled for cross-origin requests
-- **Rate limiting** and security middleware
-- **File upload** capabilities for CV management
-
-### Development Tools
-- **ESLint** for code quality
-- **Git** for version control
-- **Environment variables** for configuration
-- **Professional project structure**
-
-## 🎯 Key Features
-
-### 📱 **Responsive Portfolio Website**
-- Modern, professional design that works on all devices
-- Smooth animations and transitions
-- Intuitive navigation and user experience
-
-### 📄 **CV Management**
-- Upload and manage PDF CVs
-- Download and view capabilities
-- File validation and security
-
-### 💼 **Project Showcase**
-- Integration with GitHub API
-- Display repository statistics
-- Project filtering and search
-- Detailed project information pages
-
-### 📬 **Contact System**
-- Professional contact form
-- Form validation and error handling
-- Email integration capabilities
-
-### 🔧 **Admin Features**
-- Project management interface
-- CV upload and management
-- Contact form submissions tracking
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd CV
-   ```
-
-2. **Install dependencies**
-   ```bash
-   # Install frontend dependencies
-   npm install
-   
-   # Install backend dependencies
-   cd backend
-   npm install
-   ```
-
-3. **Set up environment variables**
-   ```bash
-   # Copy environment template
-   cp backend/.env.example backend/.env
-   
-   # Edit backend/.env with your configuration
-   ```
-
-4. **Initialize database**
-   ```bash
-   cd backend
-   npm run migrate
-   ```
-
-5. **Start the application**
-   ```bash
-   # Start backend server (in backend directory)
-   npm start
-   
-   # Start frontend (in root directory)
-   npm run dev
-   ```
+- **Node.js** - JavaScript runtime environment
+- **Express.js** - Web application framework
+- **SQLite** - Lightweight database for development
+- **Knex.js** - SQL query builder and database migrations
+- **Multer** - File upload handling
+- **Helmet** - Security middleware
+- **CORS** - Cross-origin resource sharing
 
 ## 📁 Project Structure
 
 ```
 cv-portfolio/
-├── src/                    # Frontend React application
-│   ├── components/         # Reusable UI components
-│   ├── pages/             # Page-level components
-│   ├── services/          # API service functions
-│   ├── contexts/          # React Context providers
-│   └── hooks/             # Custom React hooks
-├── backend/               # Express.js server
+├── src/
+│   ├── components/     # Reusable React components
+│   ├── pages/         # Page-level components
+│   ├── services/      # API service functions
+│   ├── contexts/      # React Context providers
+│   └── hooks/         # Custom React hooks
+├── backend/
 │   ├── routes/           # API route handlers
 │   ├── models/           # Database models
 │   ├── config/           # Configuration files
 │   ├── migrations/       # Database migrations
-│   └── middleware/       # Custom middleware
-├── public/               # Static assets
-└── docs/                 # Documentation
+│   └── server.js         # Express server entry point
+├── public/           # Static assets
+└── package.json      # Project dependencies
 ```
 
-## 🎨 Features for Recruiters
+## 🛠️ Installation & Setup
 
-### **Professional Presentation**
-- Clean, modern design that reflects attention to detail
-- Responsive layout that works on any device
-- Professional typography and color scheme
+### Prerequisites
+- Node.js (v16 or higher)
+- npm (v8 or higher)
+- Git
 
-### **Technical Excellence**
-- Modern React patterns with hooks and functional components
-- RESTful API design with proper error handling
-- Database integration with migrations
-- Security best practices implemented
+### Quick Start
 
-### **Code Quality**
-- ESLint configuration for consistent code style
-- Modular architecture with separation of concerns
-- Environment-based configuration
-- Comprehensive error handling
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd cv-portfolio
+   ```
 
-### **Full-Stack Capabilities**
-- Frontend-backend integration
-- Database design and management
-- API development and documentation
-- File handling and validation
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-## 📊 API Endpoints
+3. **Set up the database**
+   ```bash
+   cd backend
+   npm run migrate
+   ```
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | `/api/health` | Health check |
-| GET    | `/api/projects` | Fetch all projects |
-| POST   | `/api/projects` | Create new project |
-| GET    | `/api/cv` | Fetch CV information |
-| POST   | `/api/cv/upload` | Upload CV file |
-| POST   | `/api/contact` | Submit contact form |
-| GET    | `/api/github/repos` | Fetch GitHub repositories |
-| POST   | `/api/github/sync` | Sync GitHub data |
+4. **Start the development servers**
+   
+   **Windows (Recommended):**
+   ```bash
+   # Start frontend
+   npm run dev
+   
+   # Start backend
+   ./start-backend.bat
+   ```
+   
+   **Manual start:**
+   ```bash
+   # Terminal 1 - Frontend
+   npm run dev
+   
+   # Terminal 2 - Backend
+   cd backend
+   node server.js
+   ```
 
-## 🔧 Configuration
+5. **Access the application**
+   - Frontend: http://localhost:5175
+   - Backend API: http://localhost:5002
 
-### Environment Variables
+## 🎨 Features
 
-**Backend (.env)**
-```env
-# Server Configuration
-PORT=5002
-NODE_ENV=development
+### 🏠 **Homepage**
+- Professional introduction and overview
+- Call-to-action buttons for key sections
+- Responsive hero section with animations
 
-# Database Configuration
-DB_CLIENT=sqlite3
-DB_FILENAME=./cv_portfolio.db
+### 👨‍💼 **About Page**
+- Detailed professional background
+- Skills showcase with categorized icons
+- Experience timeline
+- Education and certifications
 
-# Frontend URL
-FRONTEND_URL=http://localhost:5175
+### 📄 **CV Management**
+- Upload PDF CV files
+- View uploaded CVs in-browser
+- Download CV functionality
+- File validation and error handling
 
-# GitHub Integration
-GITHUB_TOKEN=your_github_token_here
-GITHUB_USERNAME=your_username_here
+### 💼 **Projects Portfolio**
+- GitHub repository integration
+- Project cards with descriptions
+- Technology tags and icons
+- Live demo and repository links
 
-# Email Configuration
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USER=your_email@gmail.com
-EMAIL_PASS=your_app_password_here
-```
+### 📧 **Contact Form**
+- Professional contact form with backend integration
+- Form validation and error handling
+- Success/error notifications
 
-**Frontend (.env)**
-```env
-VITE_API_URL=http://localhost:5002
-```
+## 🔗 API Endpoints
 
-## 🚀 Deployment
+- `GET /api/cv` - Retrieve uploaded CVs
+- `POST /api/cv/upload` - Upload new CV file
+- `GET /api/projects` - Get all projects
+- `POST /api/contact` - Submit contact form
+- `GET /api/github/repos` - Get GitHub repositories
+- `GET /health` - Server health status
 
-This application is ready for deployment to various platforms:
+## 🎯 For Recruiters & Employers
 
-- **Frontend**: Vercel, Netlify, or any static hosting
-- **Backend**: Heroku, Railway, or any Node.js hosting
-- **Database**: PostgreSQL for production (SQLite for development)
+This portfolio demonstrates:
 
-## 📈 Performance Features
+### Technical Skills
+- **Full-Stack Development** - React.js frontend with Node.js backend
+- **Modern JavaScript** - ES6+, async/await, destructuring
+- **Database Design** - SQLite with proper migrations
+- **API Development** - RESTful endpoints with proper error handling
+- **Responsive Design** - Mobile-first approach with Material-UI
+- **Version Control** - Git workflow and documentation
 
-- **Fast Loading**: Vite for optimized builds
-- **Responsive Images**: Optimized asset loading
-- **API Optimization**: Efficient data fetching
-- **Caching**: Browser caching strategies
-- **Compression**: Gzip compression enabled
-
-## 🔐 Security Features
-
-- **Rate Limiting**: Protection against spam and abuse
-- **CORS Configuration**: Secure cross-origin requests
-- **Input Validation**: Server-side validation for all inputs
-- **File Upload Security**: Secure file handling
-- **Environment Variables**: Sensitive data protection
-
-## 📝 License
-
-This project is created as a professional portfolio showcase.
+### Professional Features
+- **Clean, Modern UI** - Attention to design and user experience
+- **Performance Optimized** - Fast loading and smooth interactions
+- **Accessibility** - WCAG compliant design patterns
+- **Security Best Practices** - Input validation, CORS, security headers
 
 ---
 
-**Built with ❤️ using modern web technologies**
-
-*This project demonstrates proficiency in full-stack web development, modern React patterns, Node.js backend development, database design, and professional software development practices.*
+*Built with ❤️ using React, Node.js, and modern web technologies*

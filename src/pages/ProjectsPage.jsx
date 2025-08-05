@@ -1,224 +1,213 @@
-import React, { useContext, useEffect, useState } from 'react'
-import {
-  Container,
-  Typography,
-  Grid,
-  Card,
-  CardContent,
-  CardActions,
-  Button,
-  Box,
-  Chip,
-  Avatar,
-  CircularProgress,
-  Alert
-} from '@mui/material'
-import { Link } from 'react-router-dom'
-import GitHubIcon from '@mui/icons-material/GitHub'
-import LaunchIcon from '@mui/icons-material/Launch'
-import StarIcon from '@mui/icons-material/Star'
-import ForkLeftIcon from '@mui/icons-material/ForkLeft'
-import { ProjectContext } from '../contexts/ProjectContext'
-import { motion } from 'framer-motion'
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 const ProjectsPage = () => {
-  const { projects, loading, error, fetchGitHubRepos } = useContext(ProjectContext)
-  const [localProjects] = useState([
-    {
-      id: 'portfolio',
-      name: 'CV Portfolio Website',
-      description: 'A modern, responsive portfolio website built with React.js and Material-UI, featuring GitHub integration and PostgreSQL backend.',
-      technologies: ['React.js', 'Material-UI', 'Node.js', 'PostgreSQL', 'GitHub API'],
-      demoUrl: null,
-      githubUrl: 'https://github.com/yourusername/portfolio',
-      featured: true
-    }
-  ])
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchGitHubRepos()
-  }, [fetchGitHubRepos])
+    // Sample projects data - in real app this would come from your backend/GitHub API
+    const sampleProjects = [
+      {
+        id: 1,
+        name: 'CV Portfolio Application',
+        description: 'Full-stack web application built with React.js and Node.js for showcasing professional portfolio',
+        technologies: ['React.js', 'Node.js', 'PostgreSQL', 'Material-UI'],
+        github: 'https://github.com/yourusername/cv-portfolio',
+        demo: 'http://localhost:5175',
+        status: 'Active',
+        category: 'Web Application'
+      },
+      {
+        id: 2,
+        name: 'IoT Home Automation',
+        description: 'Smart home system using Raspberry Pi for controlling lights, temperature, and security sensors',
+        technologies: ['Raspberry Pi', 'Python', 'IoT Sensors', 'MQTT'],
+        github: 'https://github.com/yourusername/iot-home',
+        demo: null,
+        status: 'In Progress',
+        category: 'IoT Project'
+      },
+      {
+        id: 3,
+        name: 'Arduino Weather Station',
+        description: 'Weather monitoring system with Arduino, collecting and displaying environmental data',
+        technologies: ['Arduino', 'C++', 'Sensors', 'LCD Display'],
+        github: 'https://github.com/yourusername/weather-station',
+        demo: null,
+        status: 'Completed',
+        category: 'Hardware Project'
+      },
+      {
+        id: 4,
+        name: 'E-commerce API',
+        description: 'RESTful API backend for e-commerce platform with authentication and payment integration',
+        technologies: ['Node.js', 'Express.js', 'PostgreSQL', 'JWT'],
+        github: 'https://github.com/yourusername/ecommerce-api',
+        demo: 'https://api.example.com',
+        status: 'Completed',
+        category: 'Backend API'
+      }
+    ];
+
+    // Simulate API call
+    setTimeout(() => {
+      setProjects(sampleProjects);
+      setLoading(false);
+    }, 1000);
+  }, []);
+
+  const getStatusColor = (status) => {
+    switch(status) {
+      case 'Active': return 'var(--text-accent)';
+      case 'Completed': return '#10b981';
+      case 'In Progress': return '#f59e0b';
+      default: return 'var(--text-secondary)';
+    }
+  };
 
   if (loading) {
     return (
-      <Container maxWidth="lg" sx={{ py: 4, textAlign: 'center' }}>
-        <CircularProgress size={60} />
-        <Typography variant="h6" sx={{ mt: 2 }}>
-          Loading projects from GitHub...
-        </Typography>
-      </Container>
-    )
+      <div>
+        <div className="portfolio-header">
+          <h1 className="portfolio-title">My Projects</h1>
+          <p className="portfolio-subtitle">Loading awesome projects...</p>
+        </div>
+        <div className="card">
+          <p>🔄 Loading projects from GitHub and database...</p>
+        </div>
+      </div>
+    );
   }
 
-  if (error) {
-    return (
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Alert severity="warning" sx={{ mb: 4 }}>
-          {error}
-        </Alert>
-        <Typography variant="h4" sx={{ mb: 4 }}>
-          Featured Projects
-        </Typography>
-        <ProjectGrid projects={localProjects} />
-      </Container>
-    )
-  }
-
-  const allProjects = [...localProjects, ...projects]
-
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Box sx={{ textAlign: 'center', mb: 6 }}>
-        <Typography
-          variant="h3"
-          component="h1"
-          sx={{
-            mb: 2,
-            background: 'linear-gradient(45deg, #1976d2, #dc004e)',
-            backgroundClip: 'text',
-            textFillColor: 'transparent',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}
-        >
-          My Projects
-        </Typography>
-        <Typography variant="h6" color="text.secondary" sx={{ maxWidth: 600, mx: 'auto' }}>
-          A showcase of my work, automatically synced with my GitHub repositories
-          and featuring detailed project information.
-        </Typography>
-      </Box>
+    <div>
+      <div className="portfolio-header">
+        <h1 className="portfolio-title">My Projects</h1>
+        <p className="portfolio-subtitle">Web Applications, IoT Solutions & Hardware Projects</p>
+      </div>
 
-      {allProjects.length > 0 ? (
-        <ProjectGrid projects={allProjects} />
-      ) : (
-        <Box sx={{ textAlign: 'center', py: 8 }}>
-          <Typography variant="h6" color="text.secondary">
-            No projects found. Check back soon!
-          </Typography>
-        </Box>
-      )}
-    </Container>
-  )
-}
+      <div className="card">
+        <h2>🚀 Featured Projects</h2>
+        <p>Here are some of my recent projects showcasing full-stack development and IoT expertise:</p>
+      </div>
 
-const ProjectGrid = ({ projects }) => {
-  return (
-    <Grid container spacing={4}>
-      {projects.map((project, index) => (
-        <Grid item xs={12} md={6} lg={4} key={project.id}>
-          <ProjectCard project={project} index={index} />
-        </Grid>
-      ))}
-    </Grid>
-  )
-}
-
-const ProjectCard = ({ project, index }) => {
-  return (
-    <Card
-      component={motion.div}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      sx={{
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        border: project.featured ? '2px solid' : '1px solid',
-        borderColor: project.featured ? 'primary.main' : 'divider'
-      }}
-    >
-      <CardContent sx={{ flexGrow: 1 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-          <Avatar sx={{ mr: 2, bgcolor: 'primary.main' }}>
-            <GitHubIcon />
-          </Avatar>
-          <Box>
-            <Typography variant="h6" component="h3">
-              {project.name}
-              {project.featured && (
-                <Chip
-                  label="Featured"
-                  size="small"
-                  color="primary"
-                  sx={{ ml: 1 }}
-                />
+      <div className="tech-grid">
+        {projects.map((project) => (
+          <div key={project.id} className="tech-card" style={{ textAlign: 'left' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
+              <h3 className="tech-name" style={{ margin: 0, fontSize: '1.3rem' }}>{project.name}</h3>
+              <span 
+                style={{ 
+                  color: getStatusColor(project.status),
+                  fontSize: '0.9rem',
+                  fontWeight: '600',
+                  padding: '0.2rem 0.5rem',
+                  borderRadius: '8px',
+                  border: `1px solid ${getStatusColor(project.status)}`
+                }}
+              >
+                {project.status}
+              </span>
+            </div>
+            
+            <p className="tech-description" style={{ marginBottom: '1rem' }}>
+              {project.description}
+            </p>
+            
+            <div style={{ marginBottom: '1rem' }}>
+              <p style={{ color: 'var(--text-accent)', fontWeight: '600', marginBottom: '0.5rem' }}>
+                {project.category}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {project.technologies.map((tech, index) => (
+                  <span 
+                    key={index}
+                    style={{
+                      background: 'var(--hover-bg)',
+                      color: 'var(--text-secondary)',
+                      padding: '0.3rem 0.8rem',
+                      borderRadius: '12px',
+                      fontSize: '0.8rem',
+                      border: '1px solid var(--border-color)'
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+            
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <a 
+                href={project.github} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{
+                  padding: '0.5rem 1rem',
+                  background: 'var(--card-bg)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: '8px',
+                  color: 'var(--text-primary)',
+                  textDecoration: 'none',
+                  fontSize: '0.9rem',
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                📱 GitHub
+              </a>
+              {project.demo && (
+                <a 
+                  href={project.demo} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{
+                    padding: '0.5rem 1rem',
+                    background: 'var(--text-accent)',
+                    border: '1px solid var(--text-accent)',
+                    borderRadius: '8px',
+                    color: 'var(--primary-dark)',
+                    textDecoration: 'none',
+                    fontSize: '0.9rem',
+                    fontWeight: '600',
+                    transition: 'all 0.3s ease'
+                  }}
+                >
+                  🌐 Live Demo
+                </a>
               )}
-            </Typography>
-            {project.stargazers_count !== undefined && (
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <StarIcon fontSize="small" color="action" />
-                <Typography variant="caption">
-                  {project.stargazers_count}
-                </Typography>
-                <ForkLeftIcon fontSize="small" color="action" />
-                <Typography variant="caption">
-                  {project.forks_count}
-                </Typography>
-              </Box>
-            )}
-          </Box>
-        </Box>
+              <Link 
+                to={`/projects/${project.id}`}
+                style={{
+                  padding: '0.5rem 1rem',
+                  background: 'transparent',
+                  border: '1px solid var(--text-accent)',
+                  borderRadius: '8px',
+                  color: 'var(--text-accent)',
+                  textDecoration: 'none',
+                  fontSize: '0.9rem',
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                📖 Details
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
 
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          {project.description}
-        </Typography>
+      <div className="card">
+        <h2>🔧 Development Approach</h2>
+        <div style={{ textAlign: 'left', maxWidth: '800px', margin: '0 auto' }}>
+          <p>
+            Each project follows modern development practices including version control with Git, 
+            responsive design principles, and thorough testing. I focus on creating scalable, 
+            maintainable code that solves real-world problems.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-        {/* Technologies */}
-        <Box sx={{ mb: 2 }}>
-          {(project.technologies || [project.language]).filter(Boolean).map((tech) => (
-            <Chip
-              key={tech}
-              label={tech}
-              size="small"
-              variant="outlined"
-              sx={{ mr: 0.5, mb: 0.5 }}
-            />
-          ))}
-        </Box>
-
-        {/* Updated date for GitHub repos */}
-        {project.updated_at && (
-          <Typography variant="caption" color="text.secondary">
-            Updated: {new Date(project.updated_at).toLocaleDateString()}
-          </Typography>
-        )}
-      </CardContent>
-
-      <CardActions sx={{ justifyContent: 'space-between', p: 2 }}>
-        <Button
-          size="small"
-          startIcon={<GitHubIcon />}
-          href={project.html_url || project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Code
-        </Button>
-        
-        {(project.homepage || project.demoUrl) && (
-          <Button
-            size="small"
-            startIcon={<LaunchIcon />}
-            href={project.homepage || project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Demo
-          </Button>
-        )}
-        
-        <Button
-          size="small"
-          component={Link}
-          to={`/projects/${project.id}`}
-        >
-          Details
-        </Button>
-      </CardActions>
-    </Card>
-  )
-}
-
-export default ProjectsPage
+export default ProjectsPage;

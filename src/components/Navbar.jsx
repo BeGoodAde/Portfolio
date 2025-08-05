@@ -1,93 +1,48 @@
-import React from 'react'
-import {
-  AppBar,
-  Toolbar,
-  Typography,
-  Button,
-  Box,
-  Container,
-  useScrollTrigger,
-  Slide
-} from '@mui/material'
-import { Link, useLocation } from 'react-router-dom'
-import GitHubIcon from '@mui/icons-material/GitHub'
-import PersonIcon from '@mui/icons-material/Person'
-
-function HideOnScroll(props) {
-  const { children } = props
-  const trigger = useScrollTrigger()
-
-  return (
-    <Slide appear={false} direction="down" in={!trigger}>
-      {children}
-    </Slide>
-  )
-}
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import './Navbar.css';
 
 const Navbar = () => {
-  const location = useLocation()
+  const location = useLocation();
 
   const navItems = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/cv', label: 'CV' },
-    { path: '/projects', label: 'Projects' },
-    { path: '/contact', label: 'Contact' }
-  ]
+    { path: '/', label: 'Home', icon: '🏠' },
+    { path: '/about', label: 'About', icon: '👨‍💻' },
+    { path: '/cv', label: 'CV', icon: '📄' },
+    { path: '/projects', label: 'Projects', icon: '🚀' },
+    { path: '/contact', label: 'Contact', icon: '📧' }
+  ];
 
   return (
-    <HideOnScroll>
-      <AppBar position="fixed" elevation={2}>
-        <Container maxWidth="lg">
-          <Toolbar>
-            <PersonIcon sx={{ mr: 2 }} />
-            <Typography
-              variant="h6"
-              component={Link}
-              to="/"
-              sx={{
-                flexGrow: 1,
-                textDecoration: 'none',
-                color: 'inherit',
-                fontWeight: 600
-              }}
+    <nav className="navbar">
+      <div className="navbar-container">
+        <Link to="/" className="navbar-brand">
+          <span className="brand-icon">💼</span>
+          <span className="brand-text">Portfolio</span>
+        </Link>
+        
+        <div className="navbar-menu">
+          {navItems.map((item) => (
+            <Link 
+              key={item.path} 
+              to={item.path} 
+              className={`navbar-item ${location.pathname === item.path ? 'active' : ''}`}
             >
-              Portfolio
-            </Typography>
+              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-text">{item.label}</span>
+            </Link>
+          ))}
+        </div>
 
-            <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-              {navItems.map((item) => (
-                <Button
-                  key={item.path}
-                  component={Link}
-                  to={item.path}
-                  color="inherit"
-                  sx={{
-                    mx: 1,
-                    fontWeight: location.pathname === item.path ? 600 : 400,
-                    borderBottom: location.pathname === item.path ? '2px solid white' : 'none'
-                  }}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </Box>
+        {/* Mobile menu button */}
+        <div className="mobile-menu-button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  );
+};
 
-            <Button
-              color="inherit"
-              startIcon={<GitHubIcon />}
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{ ml: 2 }}
-            >
-              GitHub
-            </Button>
-          </Toolbar>
-        </Container>
-      </AppBar>
-    </HideOnScroll>
-  )
-}
-
-export default Navbar
+export default Navbar;

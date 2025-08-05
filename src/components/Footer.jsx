@@ -1,68 +1,84 @@
-import React from 'react'
-import {
-  Box,
-  Container,
-  Typography,
-  IconButton,
-  Stack
-} from '@mui/material'
-import GitHubIcon from '@mui/icons-material/GitHub'
-import LinkedInIcon from '@mui/icons-material/LinkedIn'
-import EmailIcon from '@mui/icons-material/Email'
+import React from 'react';
 
 const Footer = () => {
   return (
-    <Box
-      component="footer"
-      sx={{
-        py: 3,
-        px: 2,
-        mt: 'auto',
-        backgroundColor: (theme) =>
-          theme.palette.mode === 'light'
-            ? theme.palette.grey[200]
-            : theme.palette.grey[800],
-      }}
-    >
-      <Container maxWidth="lg">
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          alignItems="center"
-          spacing={2}
-        >
-          <Typography variant="body2" color="text.secondary">
-            © {new Date().getFullYear()} Portfolio. Built with React & Material-UI.
-          </Typography>
+    <footer style={{
+      background: 'var(--card-bg)',
+      borderTop: '2px solid var(--border-color)',
+      padding: '2rem',
+      marginTop: '4rem',
+      textAlign: 'center'
+    }}>
+      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
+          gap: '2rem',
+          marginBottom: '2rem'
+        }}>
           
-          <Stack direction="row" spacing={1}>
-            <IconButton
-              color="primary"
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GitHubIcon />
-            </IconButton>
-            <IconButton
-              color="primary"
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <LinkedInIcon />
-            </IconButton>
-            <IconButton
-              color="primary"
-              href="mailto:your.email@example.com"
-            >
-              <EmailIcon />
-            </IconButton>
-          </Stack>
-        </Stack>
-      </Container>
-    </Box>
-  )
-}
+          {/* Brand Section */}
+          <div>
+            <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>
+              💼 Portfolio
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              Full-Stack Developer specializing in modern web technologies and IoT solutions.
+            </p>
+          </div>
 
-export default Footer
+          {/* Quick Links */}
+          <div>
+            <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>
+              🔗 Quick Links
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <a href="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Home</a>
+              <a href="/about" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>About</a>
+              <a href="/projects" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Projects</a>
+              <a href="/contact" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Contact</a>
+            </div>
+          </div>
+
+          {/* Technologies */}
+          <div>
+            <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>
+              🛠 Technologies
+            </h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
+              {['React.js', 'Node.js', 'PostgreSQL', 'TailwindCSS', 'Raspberry Pi', 'Arduino'].map((tech, index) => (
+                <span 
+                  key={index}
+                  style={{
+                    background: 'var(--hover-bg)',
+                    color: 'var(--text-secondary)',
+                    padding: '0.3rem 0.6rem',
+                    borderRadius: '8px',
+                    fontSize: '0.8rem'
+                  }}
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div style={{ 
+          borderTop: '1px solid var(--border-color)', 
+          paddingTop: '1rem',
+          color: 'var(--text-secondary)',
+          fontSize: '0.9rem'
+        }}>
+          <p>© 2025 Portfolio. Built with React.js, Node.js & passion for technology.</p>
+          <p style={{ marginTop: '0.5rem' }}>
+            🚀 Ready for new opportunities and exciting projects!
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

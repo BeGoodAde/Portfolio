@@ -1,191 +1,134 @@
-import React from 'react'
-import {
-  Container,
-  Typography,
-  Box,
-  Button,
-  Grid,
-  Card,
-  CardContent,
-  Avatar,
-  Chip,
-  Stack
-} from '@mui/material'
-import { Link } from 'react-router-dom'
-import DownloadIcon from '@mui/icons-material/Download'
-import WorkIcon from '@mui/icons-material/Work'
-import CodeIcon from '@mui/icons-material/Code'
-import ContactMailIcon from '@mui/icons-material/ContactMail'
-import { motion } from 'framer-motion'
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const HomePage = () => {
-  const skills = [
-    'React.js', 'Node.js', 'PostgreSQL', 'JavaScript', 'TypeScript',
-    'Express.js', 'Material-UI', 'Git', 'AWS', 'Docker'
-  ]
+  const [count, setCount] = useState(0);
+
+  const technologies = [
+    {
+      name: 'React.js',
+      icon: '⚛️',
+      description: 'Modern frontend framework for building interactive user interfaces'
+    },
+    {
+      name: 'Node.js',
+      icon: '🟢',
+      description: 'JavaScript runtime for building scalable backend applications'
+    },
+    {
+      name: 'PostgreSQL',
+      icon: '🐘',
+      description: 'Advanced relational database for complex data operations'
+    },
+    {
+      name: 'JavaScript',
+      icon: '💛',
+      description: 'Core programming language for web development'
+    },
+    {
+      name: 'TypeScript',
+      icon: '🔷',
+      description: 'Typed JavaScript for better code quality and developer experience'
+    },
+    {
+      name: 'Express.js',
+      icon: '🚀',
+      description: 'Fast, minimalist web framework for Node.js applications'
+    },
+    {
+      name: 'Material-UI',
+      icon: '🎨',
+      description: 'React components implementing Google\'s Material Design'
+    },
+    {
+      name: 'TailwindCSS',
+      icon: '🌊',
+      description: 'Utility-first CSS framework for rapid UI development'
+    },
+    {
+      name: 'Git',
+      icon: '📝',
+      description: 'Version control system for tracking code changes'
+    },
+    {
+      name: 'AWS',
+      icon: '☁️',
+      description: 'Cloud computing platform for scalable applications'
+    },
+    {
+      name: 'Docker',
+      icon: '🐳',
+      description: 'Containerization platform for consistent deployments'
+    },
+    {
+      name: 'Raspberry Pi',
+      icon: '🍓',
+      description: 'IoT development with Linux-based single-board computers'
+    },
+    {
+      name: 'Arduino',
+      icon: '🔧',
+      description: 'Microcontroller programming for hardware automation projects'
+    }
+  ];
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      {/* Hero Section */}
-      <Box
-        component={motion.div}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        sx={{
-          textAlign: 'center',
-          py: 8,
-          mb: 6
-        }}
-      >
-        <Avatar
-          sx={{
-            width: 150,
-            height: 150,
-            mx: 'auto',
-            mb: 3,
-            fontSize: '4rem'
-          }}
-        >
-          👋
-        </Avatar>
-        
-        <Typography
-          variant="h1"
-          component="h1"
-          sx={{
-            mb: 2,
-            background: 'linear-gradient(45deg, #1976d2, #dc004e)',
-            backgroundClip: 'text',
-            textFillColor: 'transparent',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}
-        >
-          Welcome to My Portfolio
-        </Typography>
-        
-        <Typography variant="h5" color="text.secondary" sx={{ mb: 4, maxWidth: 600, mx: 'auto' }}>
-          Full Stack Developer passionate about creating modern web applications
-          with seamless user experiences and robust backend systems.
-        </Typography>
+    <div>
+      <div className="portfolio-header">
+        <h1 className="portfolio-title">CV & Project Portfolio</h1>
+        <p className="portfolio-subtitle">Full-Stack Developer & IoT Enthusiast</p>
+        <div style={{ marginTop: '2rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link to="/projects" className="cta-button">View Projects</Link>
+          <Link to="/cv" className="cta-button secondary">Download CV</Link>
+          <Link to="/contact" className="cta-button secondary">Get In Touch</Link>
+        </div>
+      </div>
 
-        <Stack direction="row" spacing={2} justifyContent="center" sx={{ mb: 4 }}>
-          <Button
-            variant="contained"
-            size="large"
-            startIcon={<DownloadIcon />}
-            component={Link}
-            to="/cv"
-          >
-            View CV
-          </Button>
-          <Button
-            variant="outlined"
-            size="large"
-            startIcon={<WorkIcon />}
-            component={Link}
-            to="/projects"
-          >
-            See Projects
-          </Button>
-          <Button
-            variant="text"
-            size="large"
-            startIcon={<ContactMailIcon />}
-            component={Link}
-            to="/contact"
-          >
-            Get in Touch
-          </Button>
-        </Stack>
+      <section>
+        <h2 className="section-title">Technologies I Work With</h2>
+        <div className="tech-grid">
+          {technologies.map((tech, index) => (
+            <div key={index} className="tech-card">
+              <span className="tech-icon">{tech.icon}</span>
+              <h3 className="tech-name">{tech.name}</h3>
+              <p className="tech-description">{tech.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        {/* Skills */}
-        <Box sx={{ mb: 6 }}>
-          <Typography variant="h6" sx={{ mb: 2 }}>
-            Technologies I Work With
-          </Typography>
-          <Stack direction="row" spacing={1} justifyContent="center" flexWrap="wrap" gap={1}>
-            {skills.map((skill) => (
-              <Chip
-                key={skill}
-                label={skill}
-                variant="outlined"
-                color="primary"
-                sx={{ m: 0.5 }}
-              />
-            ))}
-          </Stack>
-        </Box>
-      </Box>
+      <div className="card">
+        <h2>Interactive Demo</h2>
+        <button onClick={() => setCount((count) => count + 1)}>
+          Clicked {count} times
+        </button>
+        <p>
+          This portfolio demonstrates my expertise in modern web development and IoT programming.
+        </p>
+      </div>
 
-      {/* Feature Cards */}
-      <Grid container spacing={4} sx={{ mb: 6 }}>
-        <Grid item xs={12} md={4}>
-          <Card
-            component={motion.div}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            sx={{ height: '100%' }}
-          >
-            <CardContent sx={{ textAlign: 'center', p: 3 }}>
-              <CodeIcon sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-              <Typography variant="h6" sx={{ mb: 2 }}>
-                GitHub Integration
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Automatically synced with my GitHub repositories to showcase
-                real projects with live statistics and contribution data.
-              </Typography>
-            </CardContent>
-          </Card>
-        </Grid>
+      <div className="card">
+        <h2>Specializations</h2>
+        <div style={{ textAlign: 'left', maxWidth: '800px', margin: '0 auto' }}>
+          <h3>🌐 Full-Stack Web Development</h3>
+          <p>Building scalable web applications with React.js, Node.js, and modern databases</p>
+          
+          <h3>🤖 IoT & Hardware Programming</h3>
+          <p>Creating innovative solutions with Raspberry Pi and Arduino for automation and sensor integration</p>
+          
+          <h3>☁️ Cloud & DevOps</h3>
+          <p>Deploying applications on AWS with Docker containerization and CI/CD pipelines</p>
+          
+          <h3>🎨 Modern UI/UX</h3>
+          <p>Crafting beautiful, responsive interfaces with Material-UI and TailwindCSS</p>
+        </div>
+      </div>
 
-        <Grid item xs={12} md={4}>
-          <Card
-            component={motion.div}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            sx={{ height: '100%' }}
-          >
-            <CardContent sx={{ textAlign: 'center', p: 3 }}>
-              <WorkIcon sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-              <Typography variant="h6" sx={{ mb: 2 }}>
-                Professional CV
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                View and download my complete CV with detailed work experience,
-                education, and professional achievements.
-              </Typography>
-            </CardContent>
-          </Card>
-        </Grid>
+      <p className="read-the-docs">
+        Explore my projects and experience in web development and IoT innovation
+      </p>
+    </div>
+  );
+};
 
-        <Grid item xs={12} md={4}>
-          <Card
-            component={motion.div}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            sx={{ height: '100%' }}
-          >
-            <CardContent sx={{ textAlign: 'center', p: 3 }}>
-              <ContactMailIcon sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-              <Typography variant="h6" sx={{ mb: 2 }}>
-                Let's Connect
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Interested in collaborating? Get in touch through the contact
-                form or connect with me on social platforms.
-              </Typography>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
-    </Container>
-  )
-}
-
-export default HomePage
+export default HomePage;

@@ -1,323 +1,206 @@
-import React, { useContext, useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import {
-  Container,
-  Typography,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Grid,
-  Avatar,
-  Stack,
-  Divider,
-  Alert
-} from '@mui/material'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import GitHubIcon from '@mui/icons-material/GitHub'
-import LaunchIcon from '@mui/icons-material/Launch'
-import StarIcon from '@mui/icons-material/Star'
-import ForkLeftIcon from '@mui/icons-material/ForkLeft'
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday'
-import { ProjectContext } from '../contexts/ProjectContext'
-import { motion } from 'framer-motion'
+import React from 'react';
+import { useParams, Link } from 'react-router-dom';
 
 const ProjectDetailsPage = () => {
-  const { id } = useParams()
-  const navigate = useNavigate()
-  const { getProjectById } = useContext(ProjectContext)
-  const [project, setProject] = useState(null)
+  const { id } = useParams();
 
-  useEffect(() => {
-    const foundProject = getProjectById(id)
-    if (foundProject) {
-      setProject(foundProject)
-    } else {
-      // If project not found in context, create a placeholder
-      setProject({
-        id: id,
-        name: 'Project Not Found',
-        description: 'This project could not be loaded.',
-        notFound: true
-      })
+  // Sample project details - in real app this would come from your backend
+  const projectDetails = {
+    1: {
+      name: 'CV Portfolio Application',
+      description: 'A comprehensive full-stack web application built with React.js and Node.js for showcasing professional portfolio with modern UI and robust backend.',
+      longDescription: `This portfolio application demonstrates modern web development practices with a focus on user experience and professional presentation. The frontend utilizes React.js with Material-UI for a polished interface, while the backend provides RESTful APIs for dynamic content management.`,
+      technologies: ['React.js', 'Node.js', 'PostgreSQL', 'Material-UI', 'Express.js', 'JWT'],
+      features: [
+        'Responsive design for all devices',
+        'CV upload and management system',
+        'Project showcase with GitHub integration',
+        'Contact form with backend processing',
+        'Professional dark blue theme',
+        'Real-time data updates'
+      ],
+      github: 'https://github.com/yourusername/cv-portfolio',
+      demo: 'http://localhost:5175',
+      status: 'Active',
+      category: 'Web Application',
+      images: ['📱', '💻', '🖥️'],
+      challenges: 'Implementing secure file upload, creating responsive design, integrating multiple APIs',
+      solutions: 'Used Multer for file handling, CSS Grid/Flexbox for responsiveness, async/await for API calls'
+    },
+    2: {
+      name: 'IoT Home Automation',
+      description: 'Smart home system using Raspberry Pi for controlling lights, temperature, and security sensors with web-based dashboard.',
+      longDescription: `An intelligent home automation system that bridges the gap between traditional home appliances and modern smart technology. Uses Raspberry Pi as the central hub with Python-based control scripts.`,
+      technologies: ['Raspberry Pi', 'Python', 'IoT Sensors', 'MQTT', 'Flask', 'SQLite'],
+      features: [
+        'Remote control of lights and appliances',
+        'Temperature and humidity monitoring',
+        'Security system with motion detection',
+        'Web-based control dashboard',
+        'Mobile app integration',
+        'Automated scheduling system'
+      ],
+      github: 'https://github.com/yourusername/iot-home',
+      demo: null,
+      status: 'In Progress',
+      category: 'IoT Project',
+      images: ['🏠', '🌡️', '💡'],
+      challenges: 'Sensor calibration, network connectivity, real-time data processing',
+      solutions: 'Implemented MQTT protocol, used threading for concurrent operations, created buffering system'
     }
-  }, [id, getProjectById])
+  };
+
+  const project = projectDetails[id];
 
   if (!project) {
     return (
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Typography variant="h6">Loading project details...</Typography>
-      </Container>
-    )
-  }
-
-  if (project.notFound) {
-    return (
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate('/projects')}
-          sx={{ mb: 3 }}
-        >
-          Back to Projects
-        </Button>
-        <Alert severity="warning">
-          Project not found. Please check the URL or return to the projects page.
-        </Alert>
-      </Container>
-    )
+      <div>
+        <div className="portfolio-header">
+          <h1 className="portfolio-title">Project Not Found</h1>
+          <p className="portfolio-subtitle">The requested project could not be found</p>
+        </div>
+        <div className="card">
+          <p>Sorry, the project you're looking for doesn't exist.</p>
+          <Link to="/projects" className="cta-button">
+            ← Back to Projects
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      {/* Back Button */}
-      <Button
-        startIcon={<ArrowBackIcon />}
-        onClick={() => navigate('/projects')}
-        sx={{ mb: 3 }}
-        component={motion.div}
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        Back to Projects
-      </Button>
-
-      {/* Project Header */}
-      <Card
-        component={motion.div}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        sx={{ mb: 4 }}
-      >
-        <CardContent sx={{ p: 4 }}>
-          <Grid container spacing={3} alignItems="center">
-            <Grid item>
-              <Avatar sx={{ width: 80, height: 80, bgcolor: 'primary.main' }}>
-                <GitHubIcon sx={{ fontSize: 40 }} />
-              </Avatar>
-            </Grid>
-            <Grid item xs>
-              <Typography variant="h3" component="h1" sx={{ mb: 1 }}>
-                {project.name}
-              </Typography>
-              <Typography variant="h6" color="text.secondary" sx={{ mb: 2 }}>
-                {project.full_name || project.name}
-              </Typography>
-              
-              {/* Project Stats */}
-              {(project.stargazers_count !== undefined || project.forks_count !== undefined) && (
-                <Stack direction="row" spacing={3} sx={{ mb: 2 }}>
-                  {project.stargazers_count !== undefined && (
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                      <StarIcon fontSize="small" color="action" />
-                      <Typography variant="body2">
-                        {project.stargazers_count} stars
-                      </Typography>
-                    </Box>
-                  )}
-                  {project.forks_count !== undefined && (
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                      <ForkLeftIcon fontSize="small" color="action" />
-                      <Typography variant="body2">
-                        {project.forks_count} forks
-                      </Typography>
-                    </Box>
-                  )}
-                  {project.created_at && (
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                      <CalendarTodayIcon fontSize="small" color="action" />
-                      <Typography variant="body2">
-                        Created {new Date(project.created_at).toLocaleDateString()}
-                      </Typography>
-                    </Box>
-                  )}
-                </Stack>
-              )}
-
-              {/* Action Buttons */}
-              <Stack direction="row" spacing={2}>
-                <Button
-                  variant="contained"
-                  startIcon={<GitHubIcon />}
-                  href={project.html_url || project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Code
-                </Button>
-                {(project.homepage || project.demoUrl) && (
-                  <Button
-                    variant="outlined"
-                    startIcon={<LaunchIcon />}
-                    href={project.homepage || project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Demo
-                  </Button>
-                )}
-              </Stack>
-            </Grid>
-          </Grid>
-        </CardContent>
-      </Card>
-
-      <Grid container spacing={4}>
-        {/* Main Content */}
-        <Grid item xs={12} md={8}>
-          <Card
-            component={motion.div}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+    <div>
+      <div className="portfolio-header">
+        <h1 className="portfolio-title">{project.name}</h1>
+        <p className="portfolio-subtitle">{project.category}</p>
+        <div style={{ marginTop: '1rem' }}>
+          <span 
+            style={{ 
+              color: project.status === 'Active' ? 'var(--text-accent)' : '#10b981',
+              fontSize: '1.1rem',
+              fontWeight: '600',
+              padding: '0.5rem 1rem',
+              borderRadius: '12px',
+              border: `2px solid ${project.status === 'Active' ? 'var(--text-accent)' : '#10b981'}`
+            }}
           >
-            <CardContent sx={{ p: 4 }}>
-              <Typography variant="h5" sx={{ mb: 3 }}>
-                About This Project
-              </Typography>
-              
-              <Typography variant="body1" paragraph>
-                {project.description || 'No description available for this project.'}
-              </Typography>
+            {project.status}
+          </span>
+        </div>
+      </div>
 
-              {/* Features Section */}
-              <Typography variant="h6" sx={{ mb: 2, mt: 4 }}>
-                Key Features
-              </Typography>
-              <Typography variant="body1" paragraph>
-                • Modern and responsive design
-              </Typography>
-              <Typography variant="body1" paragraph>
-                • Built with best practices and clean code
-              </Typography>
-              <Typography variant="body1" paragraph>
-                • Optimized for performance and accessibility
-              </Typography>
-              <Typography variant="body1" paragraph>
-                • Comprehensive documentation and testing
-              </Typography>
+      <div className="card">
+        <h2>📖 Project Overview</h2>
+        <p style={{ fontSize: '1.1rem', lineHeight: '1.6', color: 'var(--text-secondary)' }}>
+          {project.longDescription}
+        </p>
+      </div>
 
-              {/* Tech Stack */}
-              <Divider sx={{ my: 3 }} />
-              <Typography variant="h6" sx={{ mb: 2 }}>
-                Technologies Used
-              </Typography>
-              <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
-                {(project.technologies || [project.language]).filter(Boolean).map((tech) => (
-                  <Chip
-                    key={tech}
-                    label={tech}
-                    variant="outlined"
-                    color="primary"
-                  />
-                ))}
-                {project.topics?.map((topic) => (
-                  <Chip
-                    key={topic}
-                    label={topic}
-                    variant="outlined"
-                    size="small"
-                  />
-                ))}
-              </Stack>
-            </CardContent>
-          </Card>
-        </Grid>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
+        
+        {/* Technologies Used */}
+        <div className="card">
+          <h2>🛠 Technologies Used</h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+            {project.technologies.map((tech, index) => (
+              <span 
+                key={index}
+                style={{
+                  background: 'var(--hover-bg)',
+                  color: 'var(--text-accent)',
+                  padding: '0.5rem 1rem',
+                  borderRadius: '12px',
+                  fontSize: '0.9rem',
+                  fontWeight: '600',
+                  border: '1px solid var(--text-accent)'
+                }}
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
 
-        {/* Sidebar */}
-        <Grid item xs={12} md={4}>
-          <Stack spacing={3}>
-            {/* Project Info */}
-            <Card
-              component={motion.div}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+        {/* Project Images/Icons */}
+        <div className="card">
+          <h2>🖼️ Project Highlights</h2>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', fontSize: '4rem' }}>
+            {project.images.map((icon, index) => (
+              <span key={index} style={{ opacity: 0.8 }}>{icon}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Key Features */}
+      <div className="card">
+        <h2>✨ Key Features</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
+          {project.features.map((feature, index) => (
+            <div 
+              key={index}
+              style={{
+                background: 'var(--hover-bg)',
+                padding: '1rem',
+                borderRadius: '12px',
+                border: '1px solid var(--border-color)'
+              }}
             >
-              <CardContent>
-                <Typography variant="h6" sx={{ mb: 2 }}>
-                  Project Information
-                </Typography>
-                
-                {project.language && (
-                  <Box sx={{ mb: 2 }}>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      Primary Language
-                    </Typography>
-                    <Typography variant="body2">
-                      {project.language}
-                    </Typography>
-                  </Box>
-                )}
+              <span style={{ color: 'var(--text-accent)', marginRight: '0.5rem' }}>✓</span>
+              {feature}
+            </div>
+          ))}
+        </div>
+      </div>
 
-                {project.updated_at && (
-                  <Box sx={{ mb: 2 }}>
-                    <Typography variant="subtitle2" color="text.secondary">
-                      Last Updated
-                    </Typography>
-                    <Typography variant="body2">
-                      {new Date(project.updated_at).toLocaleDateString()}
-                    </Typography>
-                  </Box>
-                )}
+      {/* Challenges & Solutions */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
+        
+        <div className="card">
+          <h2>🎯 Challenges</h2>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+            {project.challenges}
+          </p>
+        </div>
 
-                <Box sx={{ mb: 2 }}>
-                  <Typography variant="subtitle2" color="text.secondary">
-                    Repository
-                  </Typography>
-                  <Typography variant="body2">
-                    Public Repository
-                  </Typography>
-                </Box>
-              </CardContent>
-            </Card>
+        <div className="card">
+          <h2>💡 Solutions</h2>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+            {project.solutions}
+          </p>
+        </div>
+      </div>
 
-            {/* Quick Links */}
-            <Card
-              component={motion.div}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+      {/* Action Buttons */}
+      <div className="card">
+        <h2>🚀 Explore This Project</h2>
+        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <a 
+            href={project.github} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="cta-button"
+          >
+            📱 View on GitHub
+          </a>
+          {project.demo && (
+            <a 
+              href={project.demo} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="cta-button"
             >
-              <CardContent>
-                <Typography variant="h6" sx={{ mb: 2 }}>
-                  Quick Links
-                </Typography>
-                
-                <Stack spacing={1}>
-                  <Button
-                    fullWidth
-                    variant="outlined"
-                    startIcon={<GitHubIcon />}
-                    href={project.html_url || project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Source Code
-                  </Button>
-                  {(project.homepage || project.demoUrl) && (
-                    <Button
-                      fullWidth
-                      variant="outlined"
-                      startIcon={<LaunchIcon />}
-                      href={project.homepage || project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live Demo
-                    </Button>
-                  )}
-                </Stack>
-              </CardContent>
-            </Card>
-          </Stack>
-        </Grid>
-      </Grid>
-    </Container>
-  )
-}
+              🌐 Live Demo
+            </a>
+          )}
+          <Link to="/projects" className="cta-button secondary">
+            ← Back to Projects
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-export default ProjectDetailsPage
+export default ProjectDetailsPage;

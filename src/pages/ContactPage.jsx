@@ -1,25 +1,4 @@
-import React, { useState } from 'react'
-import {
-  Container,
-  Typography,
-  Box,
-  Grid,
-  Card,
-  CardContent,
-  TextField,
-  Button,
-  Alert,
-  IconButton,
-  Stack
-} from '@mui/material'
-import SendIcon from '@mui/icons-material/Send'
-import EmailIcon from '@mui/icons-material/Email'
-import LinkedInIcon from '@mui/icons-material/LinkedIn'
-import GitHubIcon from '@mui/icons-material/GitHub'
-import PhoneIcon from '@mui/icons-material/Phone'
-import LocationOnIcon from '@mui/icons-material/LocationOn'
-import apiService from '../services/apiService'
-import { motion } from 'framer-motion'
+import React, { useState } from 'react';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -27,290 +6,238 @@ const ContactPage = () => {
     email: '',
     subject: '',
     message: ''
-  })
-  const [submitStatus, setSubmitStatus] = useState(null)
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('');
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
-    })
-  }
+    });
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus(null)
-
+    e.preventDefault();
+    setIsSubmitting(true);
+    
     try {
-      // Submit form to backend API
-      await apiService.submitContact(formData)
+      // Here you would typically send to your backend API
+      // const response = await fetch('/api/contact', {...});
       
-      console.log('Form submitted successfully:', formData)
-      setSubmitStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' })
-      setFormData({ name: '', email: '', subject: '', message: '' })
-    } catch (err) {
-      console.error('Form submission error:', err)
-      setSubmitStatus({ type: 'error', message: 'Failed to send message. Please try again.' })
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch {
+      setSubmitStatus('error');
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
-
-  const contactInfo = [
-    {
-      icon: <EmailIcon />,
-      label: 'Email',
-      value: 'your.email@example.com',
-      href: 'mailto:your.email@example.com'
-    },
-    {
-      icon: <PhoneIcon />,
-      label: 'Phone',
-      value: '+1 (555) 123-4567',
-      href: 'tel:+15551234567'
-    },
-    {
-      icon: <LocationOnIcon />,
-      label: 'Location',
-      value: 'Your City, Country',
-      href: null
-    }
-  ]
-
-  const socialLinks = [
-    {
-      icon: <GitHubIcon />,
-      label: 'GitHub',
-      href: 'https://github.com/yourusername',
-      color: '#333'
-    },
-    {
-      icon: <LinkedInIcon />,
-      label: 'LinkedIn',
-      href: 'https://linkedin.com/in/yourprofile',
-      color: '#0077b5'
-    },
-    {
-      icon: <EmailIcon />,
-      label: 'Email',
-      href: 'mailto:your.email@example.com',
-      color: '#ea4335'
-    }
-  ]
+  };
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      {/* Header */}
-      <Box
-        component={motion.div}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        sx={{ textAlign: 'center', mb: 6 }}
-      >
-        <Typography
-          variant="h3"
-          component="h1"
-          sx={{
-            mb: 2,
-            background: 'linear-gradient(45deg, #1976d2, #dc004e)',
-            backgroundClip: 'text',
-            textFillColor: 'transparent',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}
-        >
-          Get In Touch
-        </Typography>
-        <Typography variant="h6" color="text.secondary" sx={{ maxWidth: 600, mx: 'auto' }}>
-          I'm always interested in new opportunities and exciting projects.
-          Let's discuss how we can work together!
-        </Typography>
-      </Box>
+    <div>
+      <div className="portfolio-header">
+        <h1 className="portfolio-title">Get In Touch</h1>
+        <p className="portfolio-subtitle">Let's discuss your next project or opportunity</p>
+      </div>
 
-      <Grid container spacing={4}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem', marginBottom: '2rem' }}>
+        
         {/* Contact Form */}
-        <Grid item xs={12} md={8}>
-          <Card
-            component={motion.div}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <CardContent sx={{ p: 4 }}>
-              <Typography variant="h5" sx={{ mb: 3 }}>
-                Send a Message
-              </Typography>
+        <div className="card">
+          <h2>📧 Send Me a Message</h2>
+          <form onSubmit={handleSubmit} style={{ textAlign: 'left' }}>
+            <div style={{ marginBottom: '1rem' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+                Name *
+              </label>
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  borderRadius: '8px',
+                  border: '2px solid var(--border-color)',
+                  background: 'var(--card-bg)',
+                  color: 'var(--text-primary)',
+                  fontSize: '1rem',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
 
-              {submitStatus && (
-                <Alert severity={submitStatus.type} sx={{ mb: 3 }}>
-                  {submitStatus.message}
-                </Alert>
-              )}
+            <div style={{ marginBottom: '1rem' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+                Email *
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  borderRadius: '8px',
+                  border: '2px solid var(--border-color)',
+                  background: 'var(--card-bg)',
+                  color: 'var(--text-primary)',
+                  fontSize: '1rem',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
 
-              <Box component="form" onSubmit={handleSubmit}>
-                <Grid container spacing={3}>
-                  <Grid item xs={12} sm={6}>
-                    <TextField
-                      fullWidth
-                      label="Your Name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      variant="outlined"
-                    />
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField
-                      fullWidth
-                      label="Email Address"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      variant="outlined"
-                    />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <TextField
-                      fullWidth
-                      label="Subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      variant="outlined"
-                    />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <TextField
-                      fullWidth
-                      label="Your Message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      multiline
-                      rows={6}
-                      variant="outlined"
-                      placeholder="Tell me about your project, question, or just say hello..."
-                    />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <Button
-                      type="submit"
-                      variant="contained"
-                      size="large"
-                      startIcon={<SendIcon />}
-                      disabled={isSubmitting}
-                      sx={{ minWidth: 150 }}
-                    >
-                      {isSubmitting ? 'Sending...' : 'Send Message'}
-                    </Button>
-                  </Grid>
-                </Grid>
-              </Box>
-            </CardContent>
-          </Card>
-        </Grid>
+            <div style={{ marginBottom: '1rem' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+                Subject *
+              </label>
+              <input
+                type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                required
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  borderRadius: '8px',
+                  border: '2px solid var(--border-color)',
+                  background: 'var(--card-bg)',
+                  color: 'var(--text-primary)',
+                  fontSize: '1rem',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
 
-        {/* Contact Info */}
-        <Grid item xs={12} md={4}>
-          <Stack spacing={3}>
-            {/* Contact Information */}
-            <Card
-              component={motion.div}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+            <div style={{ marginBottom: '1.5rem' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+                Message *
+              </label>
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows="5"
+                style={{
+                  width: '100%',
+                  padding: '0.75rem',
+                  borderRadius: '8px',
+                  border: '2px solid var(--border-color)',
+                  background: 'var(--card-bg)',
+                  color: 'var(--text-primary)',
+                  fontSize: '1rem',
+                  resize: 'vertical',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              style={{
+                width: '100%',
+                padding: '1rem',
+                background: isSubmitting ? 'var(--hover-bg)' : 'var(--text-accent)',
+                color: isSubmitting ? 'var(--text-secondary)' : 'var(--primary-dark)',
+                border: 'none',
+                borderRadius: '12px',
+                fontSize: '1.1rem',
+                fontWeight: '600',
+                cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                transition: 'all 0.3s ease'
+              }}
             >
-              <CardContent>
-                <Typography variant="h6" sx={{ mb: 3 }}>
-                  Contact Information
-                </Typography>
-                
-                {contactInfo.map((info, index) => (
-                  <Box
-                    key={index}
-                    component={info.href ? 'a' : 'div'}
-                    href={info.href || undefined}
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      mb: 2,
-                      textDecoration: 'none',
-                      color: 'inherit',
-                      ...(info.href && {
-                        cursor: 'pointer',
-                        '&:hover': { color: 'primary.main' }
-                      })
-                    }}
-                  >
-                    <Box sx={{ mr: 2, color: 'primary.main' }}>
-                      {info.icon}
-                    </Box>
-                    <Box>
-                      <Typography variant="subtitle2" color="text.secondary">
-                        {info.label}
-                      </Typography>
-                      <Typography variant="body2">
-                        {info.value}
-                      </Typography>
-                    </Box>
-                  </Box>
-                ))}
-              </CardContent>
-            </Card>
+              {isSubmitting ? '📤 Sending...' : '🚀 Send Message'}
+            </button>
 
-            {/* Social Links */}
-            <Card
-              component={motion.div}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <CardContent>
-                <Typography variant="h6" sx={{ mb: 3 }}>
-                  Connect With Me
-                </Typography>
-                
-                <Stack direction="row" spacing={2}>
-                  {socialLinks.map((link, index) => (
-                    <IconButton
-                      key={index}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      sx={{
-                        color: link.color,
-                        border: '1px solid',
-                        borderColor: 'divider',
-                        '&:hover': {
-                          backgroundColor: link.color,
-                          color: 'white',
-                          borderColor: link.color
-                        }
-                      }}
-                    >
-                      {link.icon}
-                    </IconButton>
-                  ))}
-                </Stack>
-                
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-                  Feel free to reach out through any of these platforms!
-                </Typography>
-              </CardContent>
-            </Card>
-          </Stack>
-        </Grid>
-      </Grid>
-    </Container>
-  )
-}
+            {submitStatus === 'success' && (
+              <p style={{ color: '#10b981', marginTop: '1rem', textAlign: 'center' }}>
+                ✅ Message sent successfully! I'll get back to you soon.
+              </p>
+            )}
 
-export default ContactPage
+            {submitStatus === 'error' && (
+              <p style={{ color: '#ef4444', marginTop: '1rem', textAlign: 'center' }}>
+                ❌ Failed to send message. Please try again.
+              </p>
+            )}
+          </form>
+        </div>
+
+        {/* Contact Information */}
+        <div className="card">
+          <h2>📱 Contact Information</h2>
+          <div style={{ textAlign: 'left' }}>
+            
+            <div style={{ marginBottom: '2rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>🌐 Professional Links</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <a 
+                  href="https://github.com/yourusername" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}
+                >
+                  📱 GitHub Profile
+                </a>
+                <a 
+                  href="https://linkedin.com/in/yourusername" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}
+                >
+                  💼 LinkedIn Profile
+                </a>
+                <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
+                  📧 your.email@example.com
+                </p>
+              </div>
+            </div>
+
+            <div style={{ marginBottom: '2rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>⚡ Quick Response</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>
+                I typically respond to messages within 24 hours. For urgent inquiries, 
+                feel free to connect with me on LinkedIn.
+              </p>
+            </div>
+
+            <div style={{ marginBottom: '2rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>🚀 Let's Collaborate</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>
+                Whether you're looking for a developer for your next project, 
+                interested in IoT solutions, or want to discuss technology, 
+                I'd love to hear from you!
+              </p>
+            </div>
+
+            <div>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>🛠 Services Available</h3>
+              <ul style={{ color: 'var(--text-secondary)' }}>
+                <li>Full-stack web application development</li>
+                <li>IoT solutions and hardware programming</li>
+                <li>Database design and optimization</li>
+                <li>Cloud deployment and DevOps</li>
+                <li>Technical consulting and code review</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ContactPage;

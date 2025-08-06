@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import ImageUpload from '../components/ImageUpload';
 
-const ContactPage = () => {
+function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -8,7 +9,7 @@ const ContactPage = () => {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState('');
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleChange = (e) => {
     setFormData({
@@ -21,37 +22,42 @@ const ContactPage = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    try {
-      // Here you would typically send to your backend API
-      // const response = await fetch('/api/contact', {...});
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
+    // Simulate form submission
+    setTimeout(() => {
       setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch {
-      setSubmitStatus('error');
-    } finally {
       setIsSubmitting(false);
-    }
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    }, 1500);
   };
 
   return (
     <div>
       <div className="portfolio-header">
-        <h1 className="portfolio-title">Get In Touch</h1>
-        <p className="portfolio-subtitle">Let's discuss your next project or opportunity</p>
+        <h1 className="portfolio-title">Contact Me</h1>
+        <p className="portfolio-subtitle">Construction Engineer | Technical Service Professional | Cloud Database Engineer: Full-Stack Developer & IoT Enthusiast</p>
+        <p className="portfolio-subtitle">Let's discuss your project or opportunity</p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem', marginBottom: '2rem' }}>
-        
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '2rem' }}>
         {/* Contact Form */}
         <div className="card">
-          <h2>📧 Send Me a Message</h2>
+          <h2>📧 Send Message</h2>
+          {submitStatus === 'success' && (
+            <div style={{ 
+              background: 'rgba(34, 197, 94, 0.1)', 
+              border: '1px solid #22c55e', 
+              padding: '1rem', 
+              borderRadius: '8px', 
+              marginBottom: '1rem',
+              color: '#22c55e'
+            }}>
+              ✅ Message sent successfully! I'll get back to you soon.
+            </div>
+          )}
+          
           <form onSubmit={handleSubmit} style={{ textAlign: 'left' }}>
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
                 Name *
               </label>
               <input
@@ -63,18 +69,17 @@ const ContactPage = () => {
                 style={{
                   width: '100%',
                   padding: '0.75rem',
-                  borderRadius: '8px',
                   border: '2px solid var(--border-color)',
+                  borderRadius: '8px',
                   background: 'var(--card-bg)',
                   color: 'var(--text-primary)',
-                  fontSize: '1rem',
-                  boxSizing: 'border-box'
+                  fontSize: '1rem'
                 }}
               />
             </div>
 
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
                 Email *
               </label>
               <input
@@ -86,18 +91,17 @@ const ContactPage = () => {
                 style={{
                   width: '100%',
                   padding: '0.75rem',
-                  borderRadius: '8px',
                   border: '2px solid var(--border-color)',
+                  borderRadius: '8px',
                   background: 'var(--card-bg)',
                   color: 'var(--text-primary)',
-                  fontSize: '1rem',
-                  boxSizing: 'border-box'
+                  fontSize: '1rem'
                 }}
               />
             </div>
 
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
                 Subject *
               </label>
               <input
@@ -109,18 +113,17 @@ const ContactPage = () => {
                 style={{
                   width: '100%',
                   padding: '0.75rem',
-                  borderRadius: '8px',
                   border: '2px solid var(--border-color)',
+                  borderRadius: '8px',
                   background: 'var(--card-bg)',
                   color: 'var(--text-primary)',
-                  fontSize: '1rem',
-                  boxSizing: 'border-box'
+                  fontSize: '1rem'
                 }}
               />
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: '600' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
                 Message *
               </label>
               <textarea
@@ -128,17 +131,16 @@ const ContactPage = () => {
                 value={formData.message}
                 onChange={handleChange}
                 required
-                rows="5"
+                rows={6}
                 style={{
                   width: '100%',
                   padding: '0.75rem',
-                  borderRadius: '8px',
                   border: '2px solid var(--border-color)',
+                  borderRadius: '8px',
                   background: 'var(--card-bg)',
                   color: 'var(--text-primary)',
                   fontSize: '1rem',
-                  resize: 'vertical',
-                  boxSizing: 'border-box'
+                  resize: 'vertical'
                 }}
               />
             </div>
@@ -147,97 +149,147 @@ const ContactPage = () => {
               type="submit"
               disabled={isSubmitting}
               style={{
-                width: '100%',
-                padding: '1rem',
-                background: isSubmitting ? 'var(--hover-bg)' : 'var(--text-accent)',
-                color: isSubmitting ? 'var(--text-secondary)' : 'var(--primary-dark)',
+                background: isSubmitting ? 'var(--accent-blue)' : 'var(--text-accent)',
+                color: 'white',
+                padding: '0.75rem 2rem',
                 border: 'none',
-                borderRadius: '12px',
-                fontSize: '1.1rem',
+                borderRadius: '8px',
+                fontSize: '1rem',
                 fontWeight: '600',
                 cursor: isSubmitting ? 'not-allowed' : 'pointer',
                 transition: 'all 0.3s ease'
               }}
             >
-              {isSubmitting ? '📤 Sending...' : '🚀 Send Message'}
+              {isSubmitting ? '⏳ Sending...' : '📤 Send Message'}
             </button>
-
-            {submitStatus === 'success' && (
-              <p style={{ color: '#10b981', marginTop: '1rem', textAlign: 'center' }}>
-                ✅ Message sent successfully! I'll get back to you soon.
-              </p>
-            )}
-
-            {submitStatus === 'error' && (
-              <p style={{ color: '#ef4444', marginTop: '1rem', textAlign: 'center' }}>
-                ❌ Failed to send message. Please try again.
-              </p>
-            )}
           </form>
         </div>
 
         {/* Contact Information */}
         <div className="card">
-          <h2>📱 Contact Information</h2>
+          <h2>📍 Contact Information</h2>
           <div style={{ textAlign: 'left' }}>
-            
-            <div style={{ marginBottom: '2rem' }}>
-              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>🌐 Professional Links</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <a 
-                  href="https://github.com/yourusername" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}
-                >
-                  📱 GitHub Profile
-                </a>
-                <a 
-                  href="https://linkedin.com/in/yourusername" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}
-                >
-                  💼 LinkedIn Profile
-                </a>
-                <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
-                  📧 your.email@example.com
-                </p>
-              </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '0.5rem' }}>📧 Email</h3>
+              <a 
+                href="mailto:bolarinwalaja@gmail.com"
+                style={{ color: 'var(--text-accent)', textDecoration: 'none' }}
+              >
+                bolarinwalaja@gmail.com
+              </a>
             </div>
 
-            <div style={{ marginBottom: '2rem' }}>
-              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>⚡ Quick Response</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>
-                I typically respond to messages within 24 hours. For urgent inquiries, 
-                feel free to connect with me on LinkedIn.
+            <div style={{ marginBottom: '1.5rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '0.5rem' }}>💼 LinkedIn</h3>
+              <a 
+                href="https://www.linkedin.com/in/adelaja-isreal-bolarinwa/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ color: 'var(--text-accent)', textDecoration: 'none' }}
+              >
+                linkedin.com/in/adelaja-isreal-bolarinwa
+              </a>
+            </div>
+
+            <div style={{ marginBottom: '1.5rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '0.5rem' }}>GitHub - View & Comment on Projects</h3>
+              <a 
+                href="https://github.com/BeGoodAde" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ 
+                  color: 'var(--text-accent)', 
+                  textDecoration: 'none',
+                  display: 'block',
+                  marginBottom: '0.5rem'
+                }}
+              >
+                github.com/BeGoodAde
+              </a>
+              <p style={{ 
+                color: 'var(--text-secondary)', 
+                fontSize: '0.9rem',
+                fontStyle: 'italic',
+                margin: '0'
+              }}>
+                Recruiters: Please visit my GitHub to review code quality, comment on projects, and see my development activity!
               </p>
             </div>
 
-            <div style={{ marginBottom: '2rem' }}>
-              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>🚀 Let's Collaborate</h3>
-              <p style={{ color: 'var(--text-secondary)' }}>
-                Whether you're looking for a developer for your next project, 
-                interested in IoT solutions, or want to discuss technology, 
-                I'd love to hear from you!
-              </p>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '0.5rem' }}>📱 Phone</h3>
+              <a 
+                href="tel:+2348058587474"
+                style={{ color: 'var(--text-accent)', textDecoration: 'none' }}
+              >
+                +234 805 858 7474
+              </a>
             </div>
 
-            <div>
-              <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>🛠 Services Available</h3>
-              <ul style={{ color: 'var(--text-secondary)' }}>
-                <li>Full-stack web application development</li>
-                <li>IoT solutions and hardware programming</li>
-                <li>Database design and optimization</li>
-                <li>Cloud deployment and DevOps</li>
-                <li>Technical consulting and code review</li>
-              </ul>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <h3 style={{ color: 'var(--text-accent)', marginBottom: '0.5rem' }}>🌍 Location</h3>
+              <p style={{ color: 'var(--text-secondary)' }}>Nigeria</p>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Image Upload Section */}
+      <ImageUpload />
+
+      <div className="card">
+        <h2>🤝 Let's Work Together</h2>
+        <p>
+          I'm always interested in discussing new opportunities, innovative projects, 
+          or collaborating on exciting ventures. Whether you're looking for full-stack 
+          development, IoT solutions, or technical consulting, I'd love to hear from you!
+        </p>
+        
+        <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <span style={{ 
+            padding: '0.5rem 1rem', 
+            background: 'var(--accent-blue)', 
+            borderRadius: '20px', 
+            fontSize: '0.9rem' 
+          }}>
+            �️ Construction Engineering
+          </span>
+          <span style={{ 
+            padding: '0.5rem 1rem', 
+            background: 'var(--accent-blue)', 
+            borderRadius: '20px', 
+            fontSize: '0.9rem' 
+          }}>
+            �🌐 Web Development
+          </span>
+          <span style={{ 
+            padding: '0.5rem 1rem', 
+            background: 'var(--accent-blue)', 
+            borderRadius: '20px', 
+            fontSize: '0.9rem' 
+          }}>
+            🤖 IoT Solutions
+          </span>
+          <span style={{ 
+            padding: '0.5rem 1rem', 
+            background: 'var(--accent-blue)', 
+            borderRadius: '20px', 
+            fontSize: '0.9rem' 
+          }}>
+            ☁️ Cloud Development
+          </span>
+          <span style={{ 
+            padding: '0.5rem 1rem', 
+            background: 'var(--accent-blue)', 
+            borderRadius: '20px', 
+            fontSize: '0.9rem' 
+          }}>
+            📱 Mobile Apps
+          </span>
+        </div>
+      </div>
     </div>
   );
-};
+}
 
 export default ContactPage;

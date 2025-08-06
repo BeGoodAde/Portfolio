@@ -27,6 +27,37 @@ const Footer = () => {
             </p>
           </div>
 
+          {/* Contact Info */}
+          <div>
+            <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>
+              📱 Connect with Me
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <a 
+                href="https://github.com/BeGoodAde" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ color: 'var(--text-accent)', textDecoration: 'none', fontWeight: '600' }}
+              >
+                💻 GitHub - BeGoodAde
+              </a>
+              <a 
+                href="https://www.linkedin.com/in/adelaja-isreal-bolarinwa/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}
+              >
+                💼 LinkedIn Profile
+              </a>
+              <a 
+                href="mailto:bolarinwalaja@gmail.com"
+                style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}
+              >
+                📧 Email Me
+              </a>
+            </div>
+          </div>
+
           {/* Quick Links */}
           <div>
             <h3 style={{ color: 'var(--text-accent)', marginBottom: '1rem' }}>
@@ -36,7 +67,9 @@ const Footer = () => {
               <a href="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Home</a>
               <a href="/about" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>About</a>
               <a href="/projects" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Projects</a>
+              <a href="/cv" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>CV</a>
               <a href="/contact" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>Contact</a>
+              <a href="/github" style={{ color: 'var(--text-accent)', textDecoration: 'none', fontWeight: '600' }}>💻 GitHub Info</a>
             </div>
           </div>
 

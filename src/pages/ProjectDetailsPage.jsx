@@ -1,206 +1,238 @@
-import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 
-const ProjectDetailsPage = () => {
+function ProjectDetailsPage() {
   const { id } = useParams();
-
-  // Sample project details - in real app this would come from your backend
-  const projectDetails = {
+  
+  const projects = {
     1: {
-      name: 'CV Portfolio Application',
-      description: 'A comprehensive full-stack web application built with React.js and Node.js for showcasing professional portfolio with modern UI and robust backend.',
-      longDescription: `This portfolio application demonstrates modern web development practices with a focus on user experience and professional presentation. The frontend utilizes React.js with Material-UI for a polished interface, while the backend provides RESTful APIs for dynamic content management.`,
-      technologies: ['React.js', 'Node.js', 'PostgreSQL', 'Material-UI', 'Express.js', 'JWT'],
+      title: 'E-Commerce Platform',
+      description: 'A comprehensive full-stack e-commerce solution built with modern web technologies',
+      tech: ['React.js', 'Node.js', 'PostgreSQL', 'Express.js', 'Material-UI', 'JWT'],
+      image: '🛒',
+      status: 'Completed',
+      github: 'https://github.com/BeGoodAde/ecommerce-platform',
+      demo: 'https://demo-ecommerce.example.com',
       features: [
-        'Responsive design for all devices',
-        'CV upload and management system',
-        'Project showcase with GitHub integration',
-        'Contact form with backend processing',
-        'Professional dark blue theme',
-        'Real-time data updates'
+        'User authentication and authorization',
+        'Product catalog with search and filtering',
+        'Shopping cart and checkout process',
+        'Payment integration (Stripe)',
+        'Order management system',
+        'Admin dashboard for inventory management',
+        'Responsive design for all devices'
       ],
-      github: 'https://github.com/yourusername/cv-portfolio',
-      demo: 'http://localhost:5175',
-      status: 'Active',
-      category: 'Web Application',
-      images: ['📱', '💻', '🖥️'],
-      challenges: 'Implementing secure file upload, creating responsive design, integrating multiple APIs',
-      solutions: 'Used Multer for file handling, CSS Grid/Flexbox for responsiveness, async/await for API calls'
+      challenges: [
+        'Implementing secure payment processing',
+        'Optimizing database queries for large product catalogs',
+        'Building responsive UI components',
+        'Managing complex state across the application'
+      ],
+      learnings: [
+        'Advanced React state management with Context API',
+        'RESTful API design and implementation',
+        'Database schema design for e-commerce',
+        'Security best practices for web applications'
+      ]
     },
     2: {
-      name: 'IoT Home Automation',
-      description: 'Smart home system using Raspberry Pi for controlling lights, temperature, and security sensors with web-based dashboard.',
-      longDescription: `An intelligent home automation system that bridges the gap between traditional home appliances and modern smart technology. Uses Raspberry Pi as the central hub with Python-based control scripts.`,
-      technologies: ['Raspberry Pi', 'Python', 'IoT Sensors', 'MQTT', 'Flask', 'SQLite'],
-      features: [
-        'Remote control of lights and appliances',
-        'Temperature and humidity monitoring',
-        'Security system with motion detection',
-        'Web-based control dashboard',
-        'Mobile app integration',
-        'Automated scheduling system'
-      ],
-      github: 'https://github.com/yourusername/iot-home',
-      demo: null,
+      title: 'IoT Home Automation',
+      description: 'Smart home system using Raspberry Pi and Arduino for comprehensive home automation',
+      tech: ['Raspberry Pi', 'Arduino', 'Python', 'Node.js', 'MQTT', 'React.js'],
+      image: '🏠',
       status: 'In Progress',
-      category: 'IoT Project',
-      images: ['🏠', '🌡️', '💡'],
-      challenges: 'Sensor calibration, network connectivity, real-time data processing',
-      solutions: 'Implemented MQTT protocol, used threading for concurrent operations, created buffering system'
+      github: 'https://github.com/BeGoodAde/iot-home-automation',
+      features: [
+        'Automated lighting control based on occupancy',
+        'Temperature and humidity monitoring',
+        'Smart door locks with mobile app control',
+        'Energy consumption tracking',
+        'Security camera integration',
+        'Voice control integration',
+        'Mobile app for remote control'
+      ],
+      challenges: [
+        'Ensuring reliable wireless communication',
+        'Managing multiple sensor inputs',
+        'Creating intuitive user interfaces',
+        'Implementing security for IoT devices'
+      ],
+      learnings: [
+        'IoT architecture and protocols',
+        'Embedded programming with Python',
+        'Real-time data processing and visualization',
+        'Mobile app development for IoT control'
+      ]
     }
   };
 
-  const project = projectDetails[id];
-
-  if (!project) {
-    return (
-      <div>
-        <div className="portfolio-header">
-          <h1 className="portfolio-title">Project Not Found</h1>
-          <p className="portfolio-subtitle">The requested project could not be found</p>
-        </div>
-        <div className="card">
-          <p>Sorry, the project you're looking for doesn't exist.</p>
-          <Link to="/projects" className="cta-button">
-            ← Back to Projects
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  const project = projects[id] || projects[1];
 
   return (
     <div>
       <div className="portfolio-header">
-        <h1 className="portfolio-title">{project.name}</h1>
-        <p className="portfolio-subtitle">{project.category}</p>
-        <div style={{ marginTop: '1rem' }}>
-          <span 
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+          <Link 
+            to="/projects" 
             style={{ 
-              color: project.status === 'Active' ? 'var(--text-accent)' : '#10b981',
-              fontSize: '1.1rem',
-              fontWeight: '600',
-              padding: '0.5rem 1rem',
-              borderRadius: '12px',
-              border: `2px solid ${project.status === 'Active' ? 'var(--text-accent)' : '#10b981'}`
+              color: 'var(--text-accent)', 
+              textDecoration: 'none', 
+              fontSize: '1.2rem' 
             }}
           >
-            {project.status}
-          </span>
-        </div>
-      </div>
-
-      <div className="card">
-        <h2>📖 Project Overview</h2>
-        <p style={{ fontSize: '1.1rem', lineHeight: '1.6', color: 'var(--text-secondary)' }}>
-          {project.longDescription}
-        </p>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
-        
-        {/* Technologies Used */}
-        <div className="card">
-          <h2>🛠 Technologies Used</h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-            {project.technologies.map((tech, index) => (
-              <span 
-                key={index}
-                style={{
-                  background: 'var(--hover-bg)',
-                  color: 'var(--text-accent)',
-                  padding: '0.5rem 1rem',
-                  borderRadius: '12px',
-                  fontSize: '0.9rem',
-                  fontWeight: '600',
-                  border: '1px solid var(--text-accent)'
-                }}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Project Images/Icons */}
-        <div className="card">
-          <h2>🖼️ Project Highlights</h2>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', fontSize: '4rem' }}>
-            {project.images.map((icon, index) => (
-              <span key={index} style={{ opacity: 0.8 }}>{icon}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Key Features */}
-      <div className="card">
-        <h2>✨ Key Features</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
-          {project.features.map((feature, index) => (
-            <div 
-              key={index}
-              style={{
-                background: 'var(--hover-bg)',
-                padding: '1rem',
-                borderRadius: '12px',
-                border: '1px solid var(--border-color)'
-              }}
-            >
-              <span style={{ color: 'var(--text-accent)', marginRight: '0.5rem' }}>✓</span>
-              {feature}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Challenges & Solutions */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
-        
-        <div className="card">
-          <h2>🎯 Challenges</h2>
-          <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
-            {project.challenges}
-          </p>
-        </div>
-
-        <div className="card">
-          <h2>💡 Solutions</h2>
-          <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>
-            {project.solutions}
-          </p>
-        </div>
-      </div>
-
-      {/* Action Buttons */}
-      <div className="card">
-        <h2>🚀 Explore This Project</h2>
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <a 
-            href={project.github} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="cta-button"
-          >
-            📱 View on GitHub
-          </a>
-          {project.demo && (
-            <a 
-              href={project.demo} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="cta-button"
-            >
-              🌐 Live Demo
-            </a>
-          )}
-          <Link to="/projects" className="cta-button secondary">
             ← Back to Projects
           </Link>
         </div>
+        <h1 className="portfolio-title">{project.image} {project.title}</h1>
+        <p className="portfolio-subtitle">{project.description}</p>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '2rem' }}>
+        {/* Project Overview */}
+        <div className="card">
+          <h2>📋 Project Overview</h2>
+          <div style={{ textAlign: 'left' }}>
+            <div style={{ marginBottom: '1rem' }}>
+              <strong style={{ color: 'var(--text-accent)' }}>Status: </strong>
+              <span style={{ 
+                color: project.status === 'Completed' ? '#22c55e' : '#fbbf24',
+                fontWeight: '600'
+              }}>
+                {project.status}
+              </span>
+            </div>
+            
+            <div style={{ marginBottom: '1rem' }}>
+              <strong style={{ color: 'var(--text-accent)' }}>Technologies:</strong>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem' }}>
+                {project.tech.map((tech, index) => (
+                  <span 
+                    key={index}
+                    style={{
+                      fontSize: '0.85rem',
+                      padding: '0.25rem 0.75rem',
+                      backgroundColor: 'var(--accent-blue)',
+                      color: 'var(--text-primary)',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border-color)'
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  background: 'var(--text-accent)',
+                  color: 'white',
+                  padding: '0.75rem 1.5rem',
+                  borderRadius: '8px',
+                  textDecoration: 'none',
+                  fontWeight: '600'
+                }}
+              >
+                💻 View Code
+              </a>
+              
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    background: 'var(--accent-blue)',
+                    color: 'white',
+                    padding: '0.75rem 1.5rem',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontWeight: '600'
+                  }}
+                >
+                  🌐 Live Demo
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Key Features */}
+        <div className="card">
+          <h2>✨ Key Features</h2>
+          <ul style={{ textAlign: 'left', paddingLeft: '1.5rem' }}>
+            {project.features.map((feature, index) => (
+              <li key={index} style={{ marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Technical Challenges */}
+      <div className="card">
+        <h2>🎯 Technical Challenges</h2>
+        <div style={{ textAlign: 'left', maxWidth: '800px', margin: '0 auto' }}>
+          <ul style={{ paddingLeft: '1.5rem' }}>
+            {project.challenges.map((challenge, index) => (
+              <li key={index} style={{ marginBottom: '0.75rem', color: 'var(--text-secondary)' }}>
+                {challenge}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Learning Outcomes */}
+      <div className="card">
+        <h2>📚 Key Learnings</h2>
+        <div style={{ textAlign: 'left', maxWidth: '800px', margin: '0 auto' }}>
+          <ul style={{ paddingLeft: '1.5rem' }}>
+            {project.learnings.map((learning, index) => (
+              <li key={index} style={{ marginBottom: '0.75rem', color: 'var(--text-secondary)' }}>
+                {learning}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Project Gallery Placeholder */}
+      <div className="card">
+        <h2>📸 Project Gallery</h2>
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
+          gap: '1rem',
+          marginTop: '1rem'
+        }}>
+          {[1, 2, 3].map((num) => (
+            <div 
+              key={num}
+              style={{
+                background: 'var(--accent-blue)',
+                height: '150px',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: '2px dashed var(--border-color)'
+              }}
+            >
+              <span style={{ fontSize: '2rem' }}>📷</span>
+            </div>
+          ))}
+        </div>
+        <p style={{ marginTop: '1rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
+          Project screenshots and demos will be uploaded here
+        </p>
       </div>
     </div>
   );
-};
+}
 
 export default ProjectDetailsPage;

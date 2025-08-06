@@ -1,94 +1,240 @@
-import axios from 'axios'
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5002'
+// API Service for CV Portfolio
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
 
 class ApiService {
   constructor() {
-    this.api = axios.create({
-      baseURL: API_BASE_URL,
+    this.baseURL = API_BASE_URL;
+  }
+
+  // Generic request method
+  async request(endpoint, options = {}) {
+    const url = `${this.baseURL}${endpoint}`;
+    const config = {
       headers: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+      ...options,
+    };
+
+    try {
+      const response = await fetch(url, config);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
-    })
-  }
-
-  // Contact form submission
-  async submitContact(contactData) {
-    try {
-      const response = await this.api.post('/api/contact', contactData)
-      return response.data
+      
+      return await response.json();
     } catch (error) {
-      console.error('Error submitting contact form:', error)
-      throw new Error('Failed to submit contact form')
+      console.error(`API request failed: ${endpoint}`, error);
+      throw error;
     }
   }
 
-  // CV operations
-  async uploadCV(formData) {
+  // GET request
+  async get(endpoint) {
+    return this.request(endpoint, { method: 'GET' });
+  }
+
+  // POST request
+  async post(endpoint, data) {
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  // PUT request
+  async put(endpoint, data) {
+    return this.request(endpoint, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  }
+
+  // DELETE request
+  async delete(endpoint) {
+    return this.request(endpoint, { method: 'DELETE' });
+  }
+
+  // Health check
+  async healthCheck() {
     try {
-      const response = await this.api.post('/api/cv/upload', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      })
-      return response.data
+      return await this.get('/health');
     } catch (error) {
-      console.error('Error uploading CV:', error)
-      throw new Error('Failed to upload CV')
+      console.error('Backend health check failed:', error);
+      return { status: 'error', message: 'Backend unavailable' };
     }
   }
 
-  async getCVs() {
-    try {
-      const response = await this.api.get('/api/cv')
-      return response.data
-    } catch (error) {
-      console.error('Error fetching CVs:', error)
-      throw new Error('Failed to fetch CVs')
-    }
-  }
-
-  // Projects operations
+  // Projects API
   async getProjects() {
-    try {
-      const response = await this.api.get('/api/projects')
-      return response.data
-    } catch (error) {
-      console.error('Error fetching projects:', error)
-      throw new Error('Failed to fetch projects')
-    }
+    return this.get('/projects');
   }
 
-  async createProject(projectData) {
-    try {
-      const response = await this.api.post('/api/projects', projectData)
-      return response.data
-    } catch (error) {
-      console.error('Error creating project:', error)
-      throw new Error('Failed to create project')
-    }
+  async getProject(id) {
+    return this.get(`/projects/${id}`);
   }
 
-  // GitHub sync
-  async syncGitHubRepos() {
-    try {
-      const response = await this.api.post('/api/github/sync')
-      return response.data
-    } catch (error) {
-      console.error('Error syncing GitHub repos:', error)
-      throw new Error('Failed to sync GitHub repositories')
-    }
+  // Contact API
+  async sendContactMessage(messageData) {
+    return this.post('/contact', messageData);
+  }
+
+  // GitHub API
+  async getGitHubStats() {
+    return this.get('/github/stats');
   }
 
   async getGitHubRepos() {
+    return this.get('/github/repositories');
+  }
+
+  // CV API
+  async getCVData() {
+    return this.get('/cv');
+  }
+
+  // Notifications API
+  async sendIOSNotification(notificationData) {
+    return this.post('/notifications/ios', notificationData);
+  }
+
+  async notifyChatStarted(chatData) {
+    return this.post('/notifications/chat-started', chatData);
+  }
+
+  // WebSocket connection helper
+  connectWebSocket(messageHandler, errorHandler) {
+    const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:8080';
+    
     try {
-      const response = await this.api.get('/api/github/repos')
-      return response.data
+      const ws = new WebSocket(WS_URL);
+      
+      ws.onopen = () => {
+        console.log('WebSocket connected to:', WS_URL);
+      };
+      
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          messageHandler(data);
+        } catch (error) {
+          console.error('Failed to parse WebSocket message:', error);
+        }
+      };
+      
+      ws.onerror = (error) => {
+        console.error('WebSocket error:', error);
+        if (errorHandler) errorHandler(error);
+      };
+      
+      ws.onclose = (event) => {
+        console.log('WebSocket disconnected:', event.code, event.reason);
+      };
+      
+      return ws;
     } catch (error) {
-      console.error('Error fetching GitHub repos:', error)
-      throw new Error('Failed to fetch GitHub repositories')
+      console.error('Failed to create WebSocket connection:', error);
+      if (errorHandler) errorHandler(error);
+      return null;
     }
   }
 }
 
-export default new ApiService()
+// CV Management API
+export const cvApi = {
+  // Get CV data
+  getCVData: async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/cv`);
+      const data = await response.json();
+      return { success: true, data };
+    } catch (error) {
+      console.error('Error fetching CV data:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  // Delete CV file
+  deleteCVFile: async (filename) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/cv/file/${filename}`, {
+        method: 'DELETE'
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error deleting CV file:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  // Delete profile image
+  deleteProfileImage: async (filename) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/cv/image/${filename}`, {
+        method: 'DELETE'
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error deleting profile image:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  // Clear all CV data
+  clearAllCVData: async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/cv/all`, {
+        method: 'DELETE'
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error clearing CV data:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  // Upload profile image
+  uploadProfileImage: async (file) => {
+    try {
+      const formData = new FormData();
+      formData.append('profileImage', file);
+
+      const response = await fetch(`${API_BASE_URL}/cv/upload/image`, {
+        method: 'POST',
+        body: formData
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error uploading profile image:', error);
+      return { success: false, error: error.message };
+    }
+  },
+
+  // Upload CV file
+  uploadCVFile: async (file) => {
+    try {
+      const formData = new FormData();
+      formData.append('cvFile', file);
+
+      const response = await fetch(`${API_BASE_URL}/cv/upload/cv`, {
+        method: 'POST',
+        body: formData
+      });
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error uploading CV file:', error);
+      return { success: false, error: error.message };
+    }
+  }
+};
+
+// Create and export a singleton instance
+const apiService = new ApiService();
+export default apiService;

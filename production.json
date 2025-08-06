@@ -1,0 +1,26 @@
+{
+  "name": "cv-portfolio-production",
+  "version": "1.0.0",
+  "description": "Production deployment configuration for CV Portfolio",
+  "scripts": {
+    "deploy:frontend": "npm run build && echo 'Frontend build ready for deployment'",
+    "deploy:backend": "cd backend && npm install && echo 'Backend ready for deployment'",
+    "start:production": "cd backend && npm start"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "deployment": {
+    "frontend": {
+      "platform": "Netlify",
+      "buildCommand": "npm run build",
+      "publishDir": "dist",
+      "domain": "your-portfolio.netlify.app"
+    },
+    "backend": {
+      "platform": "Railway",
+      "rootDir": "backend",
+      "command": "npm start",
+      "domain": "your-backend.railway.app"
+    }
+  }
+}

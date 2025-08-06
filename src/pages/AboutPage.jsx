@@ -1,6 +1,4 @@
-import React from 'react';
-
-const AboutPage = () => {
+function AboutPage() {
   return (
     <div>
       <div className="portfolio-header">
@@ -11,9 +9,9 @@ const AboutPage = () => {
       <div className="card">
         <h2>👨‍💻 Professional Background</h2>
         <p>
-          I'm a dedicated full-stack developer with a passion for creating innovative web applications 
-          and IoT solutions. My journey in technology spans from modern web frameworks to hardware 
-          programming with microcontrollers.
+          I'm a dedicated full-stack developer with expertise in modern web technologies and IoT solutions. 
+          My passion lies in creating innovative applications that solve real-world problems through 
+          cutting-edge technology.
         </p>
       </div>
 
@@ -22,49 +20,45 @@ const AboutPage = () => {
         <div style={{ textAlign: 'left', maxWidth: '800px', margin: '0 auto' }}>
           <div style={{ marginBottom: '1.5rem' }}>
             <h3>Frontend Development</h3>
-            <p>Expert in React.js, TypeScript, and modern UI frameworks like Material-UI and TailwindCSS. 
-            I create responsive, user-friendly interfaces with attention to performance and accessibility.</p>
+            <p>Crafting responsive, user-friendly interfaces with React.js, Material-UI, and TailwindCSS</p>
           </div>
           
           <div style={{ marginBottom: '1.5rem' }}>
             <h3>Backend Development</h3>
-            <p>Proficient in Node.js and Express.js for building robust APIs. Experience with PostgreSQL 
-            for database design and management, ensuring scalable and efficient data solutions.</p>
+            <p>Building robust APIs and server applications using Node.js, Express.js, and PostgreSQL</p>
           </div>
           
           <div style={{ marginBottom: '1.5rem' }}>
             <h3>IoT & Hardware</h3>
-            <p>Hands-on experience with Raspberry Pi and Arduino for creating automation systems, 
-            sensor networks, and innovative hardware solutions that bridge the digital and physical worlds.</p>
+            <p>Developing smart solutions with Raspberry Pi and Arduino for automation projects</p>
           </div>
           
           <div style={{ marginBottom: '1.5rem' }}>
-            <h3>DevOps & Cloud</h3>
-            <p>Skilled in AWS deployment, Docker containerization, and CI/CD pipelines. 
-            I ensure smooth deployment and maintenance of applications in cloud environments.</p>
+            <h3>Cloud & DevOps</h3>
+            <p>Deploying scalable applications on AWS with Docker containerization</p>
           </div>
         </div>
       </div>
 
       <div className="card">
-        <h2>🌟 What Drives Me</h2>
+        <h2>🚀 What Drives Me</h2>
         <p>
-          I'm passionate about solving complex problems through technology and creating solutions 
-          that make a real impact. Whether it's building a seamless web application or programming 
-          a Raspberry Pi for home automation, I love the challenge of bringing ideas to life through code.
+          I believe in the power of technology to transform ideas into reality. Whether it's building 
+          a seamless web application or programming a Raspberry Pi to automate everyday tasks, 
+          I'm always excited to tackle new challenges and learn emerging technologies.
         </p>
       </div>
 
       <div className="card">
-        <h2>📚 Continuous Learning</h2>
+        <h2>📈 Continuous Learning</h2>
         <p>
-          Technology evolves rapidly, and I'm committed to staying current with the latest trends 
-          and best practices. I regularly explore new frameworks, tools, and methodologies to 
-          enhance my development skills and deliver better solutions.
+          Technology evolves rapidly, and so do I. I'm constantly exploring new frameworks, 
+          tools, and methodologies to stay at the forefront of development practices and 
+          deliver exceptional solutions.
         </p>
       </div>
     </div>
   );
-};
+}
 
 export default AboutPage;
